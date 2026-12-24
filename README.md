@@ -10,13 +10,6 @@ A lightweight mobile-first browser app for the Shot Roulette party game.
 ## Run locally
 Open `index.html` in a browser.
 
-## Publish with GitHub Pages
-1. Upload all three files to the root of a GitHub repository.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Choose branch `main` and folder `/ (root)`, then click **Save**.
-5. After the deployment finishes, the site URL appears in **Settings → Pages**.
-
 ## Game flow
 - Set the number of players (2–20); no names are needed.
 - The player after the dealer rolls first.
