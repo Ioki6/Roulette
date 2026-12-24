@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c0f09">
+  <title>Shot Roulette</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="wordmark"><span class="mark">SR</span><span>The back booth</span></div>
+      <button id="reset" class="icon-button" aria-label="Reset game" title="Reset">↺</button>
+    </header>
+
+    <section id="home" class="view">
+      <h1 class="neon"><span>Shot</span> <span>Roulette</span></h1>
+      <p class="kicker">Open late. No refunds.</p>
+      <div class="setup-card">
+        <fieldset class="modes">
+          <legend class="setup-label">MODE</legend>
+          <label><input type="radio" name="mode" value="chill"><span><b>Chill</b>Leans low</span></label>
+          <label><input type="radio" name="mode" value="normal" checked><span><b>Normal</b>Leans middle</span></label>
+          <label><input type="radio" name="mode" value="chaos"><span><b>Chaos</b>Leans high</span></label>
+        </fieldset>
+        <div class="setup-label">PLAYERS</div>
+        <div class="counter">
+          <button id="minus" class="step" aria-label="Fewer players">−</button>
+          <output id="count">4</output>
+          <button id="plus" class="step" aria-label="More players">+</button>
+        </div>
+        <button id="start" class="primary">Start game</button>
+      </div>
+    </section>
+
+    <section id="round" class="view hidden">
+      <div class="round-top">
+        <div>
+          <p class="kicker" id="round-number">ROUND 01</p>
+          <h2>Set the odds.</h2>
+        </div>
+        <div class="dealer-chip"><span class="live-dot"></span><span id="dealer">DEALER 1</span></div>
+      </div>
+
+      <div class="roll-card">
+        <div class="roll-meta"><span>NUMBER OF MARKED GLASSES</span><span id="rolls-used">0 / 3</span></div>
+        <div class="number-wrap">
+          <div id="number" class="number">—</div>
+          <div id="number-caption" class="number-caption">READY</div>
+        </div>
+        <div id="history" class="history">
+          <span class="history-empty">Your rolls will appear here</span>
+        </div>
+        <div class="actions">
+          <button id="roll" class="primary">Roll <span>↻</span></button>
+          <button id="reroll" class="secondary" disabled>Reroll <span>↻</span></button>
+          <button id="keep" class="secondary keep" disabled>Keep number</button>
+        </div>
+        <p id="hint" class="hint">Player 2 rolls first. You can roll up to three times.</p>
+      </div>
+
+      <div id="kept-card" class="kept-card hidden">
+        <div class="kept-label">LOCKED IN</div>
+        <div class="kept-number" id="kept-number">3</div>
+        <div class="kept-copy">marked glasses this round</div>
+        <button id="next" class="primary">Next round</button>
+      </div>
+      <div class="bottom-line"><span id="player-total">4 PLAYERS</span><span>DEALER ROTATES EACH ROUND</span></div>
+    </section>
+    <footer>Tip your bartender</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
