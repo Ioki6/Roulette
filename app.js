@@ -76,11 +76,11 @@ function doRoll(){
   if(locked || current!==null || rollHistory.length>=3)return;
   current=weightedRoll();
   rollHistory.push(current);
+  const lastRoll=rollHistory.length>=Math.min(3,playerCount);
   $('number').textContent=current;
   $('number-caption').textContent=lastRoll?'FINAL ROLL':'NEW NUMBER';
   $('rolls-used').textContent=`${rollHistory.length} / 3`;
   $('roll').disabled=true;
-  const lastRoll=rollHistory.length>=Math.min(3,playerCount);
   $('reroll').disabled=lastRoll;
   $('keep').disabled=false;
   renderHistory();
